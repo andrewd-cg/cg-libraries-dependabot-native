@@ -6,6 +6,7 @@ registries:
     url: https://libraries.cgr.dev/javascript/
     username: ${{secrets.CG_LIBRARIES_USER}}
     password: ${{secrets.CG_LIBRARIES_PASS}}
+    replaces-base: true
 
 updates:
   - package-ecosystem: npm

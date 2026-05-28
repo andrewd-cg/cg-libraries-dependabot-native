@@ -43,11 +43,17 @@ Add two secrets (these names match what `.github/dependabot.yml` references):
 > Dependabot Secrets are a separate namespace from Actions Secrets. Make sure
 > you're on the Dependabot tab — Actions secrets won't work here.
 
-### 3. Enable Dependabot
+### 3. Confirm Dependabot is enabled
 
-**Settings → Code security → Dependabot version updates: Enable**
+GitHub auto-enables version updates as soon as a parseable `.github/dependabot.yml`
+lands on the default branch. Confirm by visiting
+**Insights → Dependency graph → Dependabot** — the `npm` ecosystem should be
+listed there with a "Last checked" timestamp.
 
-Also confirm **Dependency graph** is enabled (default-on for public repos).
+If it isn't, look under **Settings → Security** (the exact label varies by
+account/repo type — "Code security", "Code security and analysis", or
+"Advanced Security") and toggle **Dependabot version updates** on. Private
+repos in an org may also need Dependabot enabled at the org level first.
 
 ## Running it
 

@@ -1,0 +1,19 @@
+version: 2
+
+registries:
+  chainguard-libraries:
+    type: npm-registry
+    url: https://libraries.cgr.dev/javascript/
+    username: ${{secrets.CG_LIBRARIES_USER}}
+    password: ${{secrets.CG_LIBRARIES_PASS}}
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    registries:
+      - chainguard-libraries
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
